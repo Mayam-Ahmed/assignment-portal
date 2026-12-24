@@ -1,0 +1,11 @@
+.git
+.github
+**/__pycache__
+.pytest_cache
+data
+submissions.json
+report.json
+ci-results.xml
+demo
+ci
+receiver
