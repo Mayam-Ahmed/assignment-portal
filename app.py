@@ -5,7 +5,9 @@ from urllib.parse import urlparse
 
 from flask import Flask, render_template, request
 
-DEFAULT_DATA_FILE = os.environ.get("DATA_FILE", "submissions.json")
+DATA_DIR = os.environ.get("DATA_DIR", "data")
+PORT = int(os.environ.get("PORT", "5000"))
+DEFAULT_DATA_FILE = os.path.join(DATA_DIR, "submissions.json")
 
 
 def is_valid_url(url):
@@ -15,7 +17,7 @@ def is_valid_url(url):
         and bool(parsed.netloc)
         and "." in parsed.netloc
         and " " not in url
-    )    
+    )
 
 
 def validate_submission(name, reg_no, title, url):
@@ -41,6 +43,7 @@ def load_submissions(path):
 
 
 def save_submissions(path, submissions):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(submissions, f, indent=2)
 
@@ -74,4 +77,4 @@ def create_app(data_file=None):
 
 
 if __name__ == "__main__":
-    create_app().run(debug=True, port=5000)
+    create_app().run(host="0.0.0.0", port=PORT)
