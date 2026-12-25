@@ -44,7 +44,6 @@ pipeline {
                 sh 'docker compose ps'
             }
         }
-    }
         stage('Push to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
@@ -64,7 +63,8 @@ pipeline {
                 sh 'curl -fsS -o /dev/null -w "HTTP status %{http_code}" http://host.docker.internal:5000/'
             }
         }
-    
+    }
+
     post {
         always {
             junit testResults: 'results/*.xml', allowEmptyResults: true
