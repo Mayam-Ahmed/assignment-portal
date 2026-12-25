@@ -22,3 +22,23 @@ It installs dependencies, runs pytest, builds a JSON report and POSTs it to the 
 ## Self-hosted runner
 GitHub repo -> Settings -> Actions -> Runners -> New self-hosted runner (Windows), then run `run.cmd`.
 Demo run 1: passing pipeline
+
+
+## Lab Final: Dockerfile Method
+
+```
+docker build -t assignment-portal .
+docker run -d --name portal -p 5000:5000 -v portal-data:/data assignment-portal
+docker run --rm assignment-portal python -m pytest -v
+docker rm -f portal
+```
+
+## Lab Final: Docker Compose Method
+
+```
+docker compose up -d --build
+docker compose run --rm test
+docker compose down
+```
+
+`docker compose down` keeps the saved submissions. `docker compose down -v` also deletes the named volume.
