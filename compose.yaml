@@ -1,0 +1,22 @@
+name: assignment-portal
+
+services:
+  portal:
+    build: .
+    image: assignment-portal:${IMAGE_TAG:-latest}
+    ports:
+      - "5000:5000"
+    volumes:
+      - portal-data:/data
+    restart: unless-stopped
+
+  test:
+    build: .
+    image: assignment-portal:${IMAGE_TAG:-latest}
+    command: python -m pytest -v
+    profiles:
+      - test
+
+volumes:
+  portal-data:
+    name: portal-data
