@@ -44,3 +44,5 @@ docker compose down
 `docker compose down` keeps the saved submissions. `docker compose down -v` also deletes the named volume.
 
 Bonus: images are pushed to Docker Hub and the deployment is health checked.
+
+demo
