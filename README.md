@@ -45,4 +45,4 @@ docker compose down
 
 Bonus: images are pushed to Docker Hub and the deployment is health checked.
 
- new demo
+ new demo.
